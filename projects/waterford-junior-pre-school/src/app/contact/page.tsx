@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
+import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -70,46 +67,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <Card className="border-waterford-line bg-waterford-white shadow-[0_12px_34px_rgba(0,0,0,0.06)]">
-          <CardContent className="grid gap-4 p-6">
-            <div className="grid gap-2">
-              <label className="font-extrabold text-waterford-black">
-                Name
-              </label>
-              <Input
-                type="text"
-                name="name"
-                placeholder="Your name"
-                className="min-h-[46px] rounded-lg border-[#d7cfbd] bg-[#fffdf8]"
-              />
-            </div>
-            <div className="grid gap-2">
-              <label className="font-extrabold text-waterford-black">
-                Email
-              </label>
-              <Input
-                type="email"
-                name="email"
-                placeholder="you@example.com"
-                className="min-h-[46px] rounded-lg border-[#d7cfbd] bg-[#fffdf8]"
-              />
-            </div>
-            <div className="grid gap-2">
-              <label className="font-extrabold text-waterford-black">
-                Message
-              </label>
-              <Textarea
-                name="message"
-                rows={6}
-                placeholder="How can we help?"
-                className="rounded-lg border-[#d7cfbd] bg-[#fffdf8] resize-y"
-              />
-            </div>
-            <Button className="min-h-[48px] rounded-lg bg-waterford-gold font-black text-waterford-black hover:bg-waterford-gold-dark">
-              Send Message
-            </Button>
-          </CardContent>
-        </Card>
+        <ContactForm />
       </SectionWrapper>
 
       {/* Map placeholder */}

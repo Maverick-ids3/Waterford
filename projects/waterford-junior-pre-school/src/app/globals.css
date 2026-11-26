@@ -113,6 +113,22 @@
   }
 }
 
+/* ── Hide scrollbars globally across all browsers (Chrome, Edge, Firefox, Safari) ── */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+}
+
 /* ── Hero slideshow ── */
 .hero-slide {
   position: absolute;

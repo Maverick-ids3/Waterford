@@ -85,11 +85,10 @@ export default function GalleryPage() {
         <Image
           src="/assets/waterford-gallery-board.png"
           alt="Waterford Junior and Pre-School photo and announcement gallery"
-          width={800}
-          height={560}
+          width={594}
+          height={612}
           priority
-          style={{ width: "100%", height: "auto" }}
-          className="max-h-[560px] w-full rounded-lg object-cover shadow-[0_20px_60px_rgba(0,0,0,0.14)]"
+          className="w-full h-auto max-h-[560px] rounded-lg object-cover shadow-[0_20px_60px_rgba(0,0,0,0.14)]"
         />
         <div>
           <p className="mb-3 text-[0.78rem] font-black uppercase tracking-wide text-waterford-gold-dark">
