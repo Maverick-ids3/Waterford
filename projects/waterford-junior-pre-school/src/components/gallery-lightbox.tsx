@@ -20,13 +20,20 @@ export function GalleryLightbox({ photos = [] }: GalleryLightboxProps) {
 
   const openLightbox = (index: number) => {
     setSelectedIndex(index);
-    document.body.style.overflow = "hidden";
   };
 
   const closeLightbox = useCallback(() => {
     setSelectedIndex(null);
-    document.body.style.overflow = "";
   }, []);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedIndex]);
 
   const showPrev = useCallback(() => {
     if (selectedIndex === null || photos.length === 0) return;
@@ -105,7 +112,7 @@ export function GalleryLightbox({ photos = [] }: GalleryLightboxProps) {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
         {photos.map((photo, index) => (
           <button
-            key={photo.src}
+            key={`${photo.src}-${index}`}
             type="button"
             onClick={() => openLightbox(index)}
             className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-waterford-line bg-waterford-charcoal text-left focus:outline-none focus:ring-4 focus:ring-waterford-gold/50 shadow-sm hover:shadow-xl transition-all"
@@ -115,6 +122,7 @@ export function GalleryLightbox({ photos = [] }: GalleryLightboxProps) {
               src={photo.src}
               alt={photo.alt}
               fill
+              unoptimized={photo.src.startsWith("http") && !photo.src.includes(".supabase.co")}
               priority={index === 0}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-cover transition-transform duration-300 group-hover:scale-108"

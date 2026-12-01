@@ -5,6 +5,10 @@ import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { GalleryLightbox, type GalleryPhoto } from "@/components/gallery-lightbox";
+import { SchoolUpdatesSection } from "@/components/school-updates-section";
+import { getPublishedSchoolUpdates } from "@/lib/school-updates";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -70,8 +74,22 @@ function getGalleryPhotos(): GalleryPhoto[] {
   });
 }
 
-export default function GalleryPage() {
-  const photos = getGalleryPhotos();
+export default async function GalleryPage() {
+  const [localPhotos, updates] = await Promise.all([
+    Promise.resolve(getGalleryPhotos()),
+    getPublishedSchoolUpdates(24),
+  ]);
+
+  const uploadedPhotos: GalleryPhoto[] = updates
+    .filter((u) => u.media_type === "photo" && u.show_in_gallery && u.media_url)
+    .map((u) => ({
+      src: u.media_url!,
+      alt: u.title || "Waterford school photo",
+      title: "",
+    }));
+
+  const photos = [...uploadedPhotos, ...localPhotos];
+  const videoUpdates = updates.filter((u) => u.media_type === "video" && u.media_url);
 
   return (
     <>
@@ -116,6 +134,14 @@ export default function GalleryPage() {
 
         <GalleryLightbox photos={photos} />
       </SectionWrapper>
+
+      {/* Posted School Videos */}
+      <SchoolUpdatesSection
+        updates={videoUpdates}
+        eyebrow="School Videos"
+        heading="Moments in motion."
+        showGalleryLink={false}
+      />
     </>
   );
 }

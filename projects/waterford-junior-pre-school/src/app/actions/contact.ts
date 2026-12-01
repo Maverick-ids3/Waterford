@@ -12,9 +12,10 @@ export async function submitContactForm(
   prevState: ContactFormState,
   formData: FormData
 ): Promise<ContactFormState> {
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const message = formData.get('message') as string;
+  const name = (formData.get('name') as string | null)?.trim() ?? '';
+  const email = (formData.get('email') as string | null)?.trim() ?? '';
+  const phone = (formData.get('phone') as string | null)?.trim() || null;
+  const message = (formData.get('message') as string | null)?.trim() ?? '';
 
   if (!name || !email || !message) {
     return { error: 'Please fill in all required fields (Name, Email, Message).' };
@@ -26,6 +27,7 @@ export async function submitContactForm(
       {
         name,
         email,
+        phone,
         message,
       },
     ]);

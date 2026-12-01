@@ -153,11 +153,12 @@ export function SiteFooter() {
       <div className="border-t border-white/[0.08]">
         <div className="mx-auto w-[min(1160px,calc(100%-40px))] flex flex-wrap items-center justify-between gap-4 py-5 text-[0.8rem] text-white/40">
           <span>
-            &copy; {new Date().getFullYear()} Waterford Junior &amp; Pre-School. All rights reserved.
+            &copy; {new Date().getFullYear()}  Waterford Junior &amp; Pre-School. All rights reserved.
           </span>
           <div className="flex gap-4">
             <Link href="/contact" className="hover:text-waterford-gold transition-colors">Privacy Policy</Link>
             <Link href="/contact" className="hover:text-waterford-gold transition-colors">Terms of Use</Link>
+            <Link href="/admin" className="hover:text-waterford-gold transition-colors">Staff Portal</Link>
           </div>
         </div>
       </div>

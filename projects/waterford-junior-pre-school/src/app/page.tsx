@@ -3,8 +3,14 @@ import Image from "next/image";
 import { HomeHero } from "@/components/home-hero";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { FeatureCard } from "@/components/feature-card";
+import { SchoolUpdatesSection } from "@/components/school-updates-section";
+import { getPublishedSchoolUpdates } from "@/lib/school-updates";
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const updates = await getPublishedSchoolUpdates(6);
+
   return (
     <>
       {/* Hero */}
@@ -103,6 +109,9 @@ export default function HomePage() {
           </div>
         </SectionWrapper>
       </section>
+
+      {/* Posted School Updates (Photos, Videos & Announcements) */}
+      <SchoolUpdatesSection updates={updates} />
 
       {/* School Life / Moments */}
       <SectionWrapper className="grid items-stretch gap-[clamp(28px,6vw,76px)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
